@@ -21,12 +21,35 @@ const allowedOrigins = [
 ];
 
 if (process.env.CLIENT_URL) {
-  allowedOrigins.push(process.env.CLIENT_URL);
+  allowedOrigins.push(
+    process.env.CLIENT_URL.replace(/\/+$/, '')
+  );
 }
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+
+      const isProductionOrLocal =
+        allowedOrigins.includes(normalizedOrigin);
+
+      const isVercelPreview =
+        /^https:\/\/rate-rista-[a-z0-9-]+-shubham-projects\.vercel\.app$/.test(
+          normalizedOrigin
+        );
+
+      if (isProductionOrLocal || isVercelPreview) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );
