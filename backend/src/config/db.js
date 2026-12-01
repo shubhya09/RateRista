@@ -9,11 +9,16 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 
+
   // Enable secure TLS connection for TiDB Cloud
   ssl: {
     minVersion: 'TLSv1.2',
     rejectUnauthorized: true
   },
+
+  // TiDB Cloud Starter requires TLS
+  ssl: {},
+
 
   waitForConnections: true,
   connectionLimit: 10,
