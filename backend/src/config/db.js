@@ -7,18 +7,15 @@ const pool = mysql.createPool({
   port: Number(process.env.DB_PORT || 4000),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
 
+  // Select the correct database
+  database: process.env.DB_NAME || 'store_rating_app',
 
-  // Enable secure TLS connection for TiDB Cloud
+  // Secure TLS connection for TiDB Cloud
   ssl: {
     minVersion: 'TLSv1.2',
-    rejectUnauthorized: true
+    rejectUnauthorized: true,
   },
-
-  // TiDB Cloud Starter requires TLS
-  ssl: {},
-
 
   waitForConnections: true,
   connectionLimit: 10,
