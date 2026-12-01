@@ -1,7 +1,7 @@
 {
   "name": "rating-app-backend",
   "version": "1.0.0",
-  "description": "Backend API for the Store Rating Web Application",
+  "description": "Backend API for the Rate Rista  Web Application",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
